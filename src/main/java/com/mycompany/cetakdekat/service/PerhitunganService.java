@@ -4,7 +4,7 @@ import com.mycompany.cetakdekat.model.TempatFotocopy;
 /**
  * Service untuk mengatur proses perhitungan biaya fotocopy.
  *
- * @author Rahmanayra Falisha
+ * @author Rahmanayra Falisha A
  */
 public class PerhitunganService {
 

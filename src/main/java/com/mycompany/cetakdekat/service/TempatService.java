@@ -9,20 +9,38 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Service untuk mengelola data tempat fotocopy.
+ * Class ini menangani proses membaca, menyimpan,
+ * menambahkan, mengubah, dan menghapus data CSV.
+ *
+ * @author Rahmanayra Falisha A
+ */
 public class TempatService {
 
     private final String namaFile;
 
+    /**
+     * Membuat objek TempatService dengan lokasi file CSV default.
+     */
     public TempatService() {
         this("data/tempat_fotocopy.csv");
     }
 
-    // Constructor untuk menentukan lokasi file CSV
+    /**
+     * Membuat objek TempatService dengan lokasi file CSV tertentu.
+     *
+     * @param namaFile lokasi dan nama file CSV yang digunakan
+     */
     public TempatService(String namaFile) {
         this.namaFile = namaFile;
     }
 
-    // Membaca seluruh data tempat fotocopy dari CSV
+    /**
+     * Membaca seluruh data tempat fotocopy dari file CSV.
+     *
+     * @return daftar tempat fotocopy yang berhasil dibaca
+     */
     public ArrayList<TempatFotocopy> bacaData() {
 
         ArrayList<TempatFotocopy> daftarTempat = new ArrayList<>();
@@ -66,7 +84,11 @@ public class TempatService {
         return daftarTempat;
     }
 
-    // Menyimpan seluruh data tempat fotocopy ke CSV
+    /**
+     * Menyimpan seluruh data tempat fotocopy ke dalam file CSV.
+     *
+     * @param daftarTempat daftar tempat fotocopy yang akan disimpan
+     */
     public void simpanData(ArrayList<TempatFotocopy> daftarTempat) {
 
         File file = new File(namaFile);
@@ -101,7 +123,11 @@ public class TempatService {
         }
     }
 
-    // Menambahkan tempat fotocopy
+    /**
+     * Menambahkan tempat fotocopy baru ke dalam data CSV.
+     *
+     * @param tempat objek tempat fotocopy yang akan ditambahkan
+     */
     public void tambahTempat(TempatFotocopy tempat) {
 
         ArrayList<TempatFotocopy> daftarTempat = bacaData();
@@ -111,7 +137,12 @@ public class TempatService {
         simpanData(daftarTempat);
     }
 
-    // Mengubah data tempat fotocopy berdasarkan nomor urut
+    /**
+     * Mengubah data tempat fotocopy berdasarkan indeks.
+     *
+     * @param indeks posisi data tempat fotocopy yang akan diubah
+     * @param tempatBaru objek tempat fotocopy pengganti
+     */
     public void ubahTempat(int indeks, TempatFotocopy tempatBaru) {
 
         ArrayList<TempatFotocopy> daftarTempat = bacaData();
@@ -124,7 +155,11 @@ public class TempatService {
         }
     }
 
-    // Menghapus tempat fotocopy berdasarkan nomor urut
+    /**
+     * Menghapus data tempat fotocopy berdasarkan indeks.
+     *
+     * @param indeks posisi data tempat fotocopy yang akan dihapus
+     */
     public void hapusTempat(int indeks) {
 
         ArrayList<TempatFotocopy> daftarTempat = bacaData();

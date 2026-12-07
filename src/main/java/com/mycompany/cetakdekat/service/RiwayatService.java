@@ -9,20 +9,37 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Class RiwayatService digunakan untuk mengelola data riwayat
+ * perhitungan biaya fotocopy dan menyimpan datanya ke file CSV.
+ *
+ * @author Rahmanayra Falisha A
+ */
 public class RiwayatService {
 
     private final String namaFile;
 
+    /**
+     * Constructor default dengan lokasi file CSV bawaan.
+     */
     public RiwayatService() {
         this("data/riwayat_perhitungan.csv");
     }
 
-    // Constructor untuk menentukan lokasi file CSV
+    /**
+     * Constructor untuk menentukan lokasi file CSV.
+     *
+     * @param namaFile lokasi dan nama file CSV yang digunakan
+     */
     public RiwayatService(String namaFile) {
         this.namaFile = namaFile;
     }
 
-    // Membaca riwayat perhitungan dari CSV
+    /**
+     * Membaca seluruh data riwayat perhitungan dari file CSV.
+     *
+     * @return daftar riwayat perhitungan yang berhasil dibaca
+     */
     public ArrayList<RiwayatPerhitungan> bacaData() {
 
         ArrayList<RiwayatPerhitungan> daftarRiwayat = new ArrayList<>();
@@ -65,7 +82,11 @@ public class RiwayatService {
         return daftarRiwayat;
     }
 
-    // Menyimpan seluruh riwayat ke CSV
+    /**
+     * Menyimpan seluruh data riwayat perhitungan ke file CSV.
+     *
+     * @param daftarRiwayat daftar riwayat yang akan disimpan
+     */
     public void simpanData(ArrayList<RiwayatPerhitungan> daftarRiwayat) {
 
         File file = new File(namaFile);
@@ -100,7 +121,11 @@ public class RiwayatService {
         }
     }
 
-    // Menambahkan riwayat perhitungan
+    /**
+     * Menambahkan data riwayat perhitungan baru ke dalam file CSV.
+     *
+     * @param riwayat data riwayat perhitungan yang akan ditambahkan
+     */
     public void tambahRiwayat(RiwayatPerhitungan riwayat) {
 
         ArrayList<RiwayatPerhitungan> daftarRiwayat = bacaData();
@@ -110,7 +135,11 @@ public class RiwayatService {
         simpanData(daftarRiwayat);
     }
 
-    // Menghapus riwayat berdasarkan nomor urut
+    /**
+     * Menghapus data riwayat perhitungan berdasarkan nomor urut.
+     *
+     * @param indeks posisi riwayat yang akan dihapus dalam daftar
+     */
     public void hapusRiwayat(int indeks) {
 
         ArrayList<RiwayatPerhitungan> daftarRiwayat = bacaData();
