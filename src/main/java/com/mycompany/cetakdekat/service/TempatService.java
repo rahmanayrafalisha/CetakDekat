@@ -11,7 +11,16 @@ import java.util.ArrayList;
 
 public class TempatService {
 
-    private final String namaFile = "data/tempat_fotocopy.csv";
+    private final String namaFile;
+
+    public TempatService() {
+        this("data/tempat_fotocopy.csv");
+    }
+
+    // Constructor untuk menentukan lokasi file CSV
+    public TempatService(String namaFile) {
+        this.namaFile = namaFile;
+    }
 
     // Membaca seluruh data tempat fotocopy dari CSV
     public ArrayList<TempatFotocopy> bacaData() {
@@ -29,7 +38,6 @@ public class TempatService {
 
             String baris;
 
-            // Melewati baris judul kolom
             reader.readLine();
 
             while ((baris = reader.readLine()) != null) {
@@ -61,14 +69,15 @@ public class TempatService {
     // Menyimpan seluruh data tempat fotocopy ke CSV
     public void simpanData(ArrayList<TempatFotocopy> daftarTempat) {
 
-        File folder = new File("data");
+        File file = new File(namaFile);
+        File folder = file.getParentFile();
 
-        if (!folder.exists()) {
+        if (folder != null && !folder.exists()) {
             folder.mkdirs();
         }
 
         try (BufferedWriter writer = new BufferedWriter(
-                new FileWriter(namaFile))) {
+                new FileWriter(file))) {
 
             writer.write("nama,alamat,kontak,hargaHitamPutih,hargaWarna,hargaCetak");
             writer.newLine();

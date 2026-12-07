@@ -11,7 +11,16 @@ import java.util.ArrayList;
 
 public class RiwayatService {
 
-    private final String namaFile = "data/riwayat_perhitungan.csv";
+    private final String namaFile;
+
+    public RiwayatService() {
+        this("data/riwayat_perhitungan.csv");
+    }
+
+    // Constructor untuk menentukan lokasi file CSV
+    public RiwayatService(String namaFile) {
+        this.namaFile = namaFile;
+    }
 
     // Membaca riwayat perhitungan dari CSV
     public ArrayList<RiwayatPerhitungan> bacaData() {
@@ -28,8 +37,6 @@ public class RiwayatService {
                 new FileReader(file))) {
 
             String baris;
-
-            // Melewati judul kolom
             reader.readLine();
 
             while ((baris = reader.readLine()) != null) {
@@ -61,14 +68,15 @@ public class RiwayatService {
     // Menyimpan seluruh riwayat ke CSV
     public void simpanData(ArrayList<RiwayatPerhitungan> daftarRiwayat) {
 
-        File folder = new File("data");
+        File file = new File(namaFile);
+        File folder = file.getParentFile();
 
-        if (!folder.exists()) {
+        if (folder != null && !folder.exists()) {
             folder.mkdirs();
         }
 
         try (BufferedWriter writer = new BufferedWriter(
-                new FileWriter(namaFile))) {
+                new FileWriter(file))) {
 
             writer.write("tanggal,namaTempat,layanan,jumlahLembar,hargaPerLembar,totalBiaya");
             writer.newLine();

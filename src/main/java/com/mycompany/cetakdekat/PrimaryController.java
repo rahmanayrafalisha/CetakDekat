@@ -4,6 +4,7 @@ import com.mycompany.cetakdekat.model.TempatFotocopy;
 import com.mycompany.cetakdekat.model.RiwayatPerhitungan;
 import com.mycompany.cetakdekat.service.TempatService;
 import com.mycompany.cetakdekat.service.RiwayatService;
+import com.mycompany.cetakdekat.service.PerhitunganService;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -23,6 +24,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 
+
+/**
+ * Controller utama aplikasi CetakDekat.
+ * Mengatur navigasi halaman, menampilkan data tempat fotocopy,
+ * memproses input pengguna, dan mengelola tampilan riwayat.
+ *
+ * @author Rahmanayra Falisha A
+ */
 public class PrimaryController {
 
     @FXML
@@ -90,7 +99,8 @@ public class PrimaryController {
 
     private TempatService tempatService = new TempatService();
     private RiwayatService riwayatService = new RiwayatService();
-
+    private PerhitunganService perhitunganService = new PerhitunganService();
+    
     private ArrayList<TempatFotocopy> daftarTempat;
     private ArrayList<RiwayatPerhitungan> daftarRiwayat;
 
@@ -136,6 +146,11 @@ public class PrimaryController {
             + "-fx-padding: 13px 15px;"
             + "-fx-background-radius: 12px;"
             + "-fx-cursor: hand;";
+   /**
+    * Menginisialisasi tampilan aplikasi ketika pertama kali dibuka.
+    * Memuat data tempat fotocopy dan riwayat dari CSV,
+    * mengatur pilihan layanan, serta mengatur tampilan tombol.
+    */
 
     @FXML
     public void initialize() {
@@ -661,24 +676,21 @@ public class PrimaryController {
 
             String layanan = pilihanLayanan.getValue();
 
-            int harga = 0;
+            int harga;
+            long total;
 
-            switch (layanan) {
+            try {
+                harga = perhitunganService.ambilHarga(tempatDipilih, layanan);
+                total = perhitunganService.hitungTotal(harga, jumlah);
 
-                case "Fotocopy Hitam Putih":
-                    harga = tempatDipilih.getHargaHitamPutih();
-                    break;
-
-                case "Fotocopy Warna":
-                    harga = tempatDipilih.getHargaWarna();
-                    break;
-
-                case "Cetak Dokumen":
-                    harga = tempatDipilih.getHargaCetak();
-                    break;
+            } catch (IllegalArgumentException e) {
+                tampilkanAlert(
+                    Alert.AlertType.ERROR,
+                    "Perhitungan Tidak Valid",
+                    e.getMessage()
+                );
+                return;
             }
-
-            long total = (long) harga * jumlah;
 
             String totalRupiah = "Rp" + String.format(
                     Locale.forLanguageTag("id-ID"),
