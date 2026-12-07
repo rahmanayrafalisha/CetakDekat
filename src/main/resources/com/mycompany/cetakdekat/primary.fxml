@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.geometry.Pos?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -13,480 +12,316 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1100.0"
-            xmlns="http://javafx.com/javafx/21"
+<BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.cetakdekat.PrimaryController">
+            fx:controller="com.mycompany.cetakdekat.PrimaryController"
+            prefWidth="1100.0"
+            prefHeight="750.0"
+            style="-fx-background-color: #FFF9FB;">
 
-    <!-- SIDEBAR -->
     <left>
-        <VBox prefWidth="220.0" spacing="18.0"
-              style="-fx-background-color: #DCECF7;"
-              alignment="TOP_CENTER">
-
+        <VBox prefWidth="220.0"
+              spacing="15.0"
+              alignment="TOP_CENTER"
+              style="-fx-background-color: #E4F1FC;">
             <padding>
-                <Insets top="30.0" right="15.0"
-                        bottom="20.0" left="15.0"/>
+                <Insets top="30.0" right="15.0" bottom="20.0" left="15.0"/>
             </padding>
 
             <Label text="CetakDekat"
-                   style="-fx-font-size: 25px;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: #42677F;"/>
+                   style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-            <Label text="Solusi Cetak dan Fotocopy"
-                   style="-fx-font-size: 11px;
-                          -fx-text-fill: #6F8799;"/>
+            <Label text="Informasi Fotocopy Unila"
+                   style="-fx-font-size: 12px; -fx-text-fill: #6D8294;"/>
 
-            <Separator/>
+            <Separator style="-fx-background-color: #C8DDED;"/>
 
-            <Button text="Beranda"
+            <Button fx:id="navBeranda"
+                    text="Beranda"
                     onAction="#bukaBeranda"
                     maxWidth="Infinity"
                     prefHeight="42.0"
-                    style="-fx-background-color: #FFFFFF;
-                           -fx-text-fill: #42677F;
-                           -fx-font-size: 14px;
-                           -fx-background-radius: 10;"/>
+                    style="-fx-background-color: #F7DDE7; -fx-text-fill: #477DA8; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"/>
 
-            <Button text="Tempat Fotocopy"
+            <Button fx:id="navTempat"
+                    text="Tempat Fotocopy"
                     onAction="#bukaTempat"
                     maxWidth="Infinity"
                     prefHeight="42.0"
-                    style="-fx-background-color: #FFFFFF;
-                           -fx-text-fill: #42677F;
-                           -fx-font-size: 14px;
-                           -fx-background-radius: 10;"/>
+                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #477DA8; -fx-font-size: 14px; -fx-background-radius: 10;"/>
 
-            <Button text="Hitung Biaya"
+            <Button fx:id="navHitung"
+                    text="Hitung Biaya"
                     onAction="#bukaHitung"
                     maxWidth="Infinity"
                     prefHeight="42.0"
-                    style="-fx-background-color: #FFFFFF;
-                           -fx-text-fill: #42677F;
-                           -fx-font-size: 14px;
-                           -fx-background-radius: 10;"/>
+                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #477DA8; -fx-font-size: 14px; -fx-background-radius: 10;"/>
 
-            <Button text="Riwayat"
+            <Button fx:id="navRiwayat"
+                    text="Riwayat"
                     onAction="#bukaRiwayat"
                     maxWidth="Infinity"
                     prefHeight="42.0"
-                    style="-fx-background-color: #FFFFFF;
-                           -fx-text-fill: #42677F;
-                           -fx-font-size: 14px;
-                           -fx-background-radius: 10;"/>
+                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #477DA8; -fx-font-size: 14px; -fx-background-radius: 10;"/>
 
-            <VBox VBox.vgrow="ALWAYS"/>
+            <Separator style="-fx-background-color: #C8DDED;"/>
 
-            <Label text="CetakDekat v1.0"
-                   style="-fx-font-size: 11px;
-                          -fx-text-fill: #8298A8;"/>
-
+            <Label text="CetakDekat"
+                   style="-fx-font-size: 12px; -fx-text-fill: #8297A8;"/>
         </VBox>
     </left>
 
-    <!-- AREA KONTEN -->
     <center>
-        <StackPane fx:id="halamanUtama"
-                   style="-fx-background-color: #F7FAFC;">
+        <StackPane>
 
-            <!-- HALAMAN BERANDA -->
             <VBox fx:id="halamanBeranda"
-                  spacing="20.0"
-                  alignment="TOP_LEFT">
-
+                  spacing="22.0"
+                  fillWidth="true">
                 <padding>
-                    <Insets top="40.0" right="45.0"
-                            bottom="30.0" left="45.0"/>
+                    <Insets top="30.0" right="35.0" bottom="30.0" left="35.0"/>
                 </padding>
 
-                <Label text="Selamat Datang di CetakDekat!"
-                       style="-fx-font-size: 28px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #42677F;"/>
-
-                <Label text="Temukan tempat fotocopy dan hitung biaya cetak dengan mudah."
-                       wrapText="true"
-                       style="-fx-font-size: 14px;
-                              -fx-text-fill: #71899A;"/>
-
-                <VBox spacing="12.0"
-                      style="-fx-background-color: #E5F1F8;
-                             -fx-background-radius: 15;"
-                      maxWidth="700.0">
-
+                <VBox spacing="15.0"
+                      maxWidth="Infinity"
+                      style="-fx-background-color: #E2F0FF; -fx-background-radius: 18;">
                     <padding>
-                        <Insets top="25.0" right="25.0"
-                                bottom="25.0" left="25.0"/>
+                        <Insets top="25.0" right="25.0" bottom="25.0" left="25.0"/>
                     </padding>
 
-                    <Label text="Apa itu CetakDekat?"
-                           style="-fx-font-size: 20px;
-                                  -fx-font-weight: bold;
-                                  -fx-text-fill: #42677F;"/>
-
-                    <Label text="CetakDekat merupakan aplikasi yang membantu mahasiswa menemukan tempat fotocopy serta membandingkan harga layanan cetak di sekitar Universitas Lampung."
+                    <Label text="Selamat Datang di CetakDekat!"
                            wrapText="true"
-                           style="-fx-font-size: 14px;
-                                  -fx-text-fill: #526B80;"/>
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
+                    <Label text="Temukan Tempat Fotocopy Terbaik di Sekitar Unila!"
+                           wrapText="true"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #567F9F;"/>
+
+                    <Label text="CetakDekat merupakan aplikasi yang menyediakan informasi tempat fotocopy di sekitar Universitas Lampung. Melalui aplikasi ini, mahasiswa dapat melihat daftar tempat fotocopy, mengetahui informasi harga layanan, dan memperkirakan biaya sebelum melakukan fotocopy atau mencetak dokumen."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #526D82;"/>
+
+                    <HBox spacing="10.0">
+                        <Button fx:id="tombolMulaiHitung"
+                                text="Mulai Hitung Biaya"
+                                onAction="#bukaHitung"
+                                prefWidth="190.0"
+                                minWidth="190.0"
+                                prefHeight="40.0"
+                                style="-fx-background-color: #F5C6D4; -fx-text-fill: #765366; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 10;"/>
+
+                        <Button text="Lihat Tempat Fotocopy"
+                                onAction="#bukaTempat"
+                                prefWidth="190.0"
+                                minWidth="190.0"
+                                prefHeight="40.0"
+                                style="-fx-background-color: #F5C6D4; -fx-text-fill: #765366; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 10;"/>
+                    </HBox>
                 </VBox>
 
-                <Label text="Fitur Utama"
-                       style="-fx-font-size: 20px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #42677F;"/>
+                <VBox spacing="10.0">
+                    <Label text="Tentang CetakDekat"
+                           style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                <HBox spacing="15.0">
+                    <Label text="Kebutuhan fotocopy dan mencetak dokumen merupakan hal yang sering dijumpai oleh mahasiswa. Namun, mencari tempat fotocopy dan membandingkan harga terkadang membutuhkan waktu, terutama bagi mahasiswa yang belum mengetahui lokasi tempat fotocopy di sekitar kampus."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #637887;"/>
 
-                    <VBox spacing="10.0"
-                          prefWidth="200.0"
-                          style="-fx-background-color: white;
-                                 -fx-background-radius: 12;">
+                    <Label text="Oleh karena itu, CetakDekat dibuat untuk membantu memberikan informasi mengenai tempat fotocopy di sekitar Universitas Lampung. Informasi yang tersedia meliputi nama tempat, alamat, kontak, serta perkiraan harga layanan."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #637887;"/>
+                </VBox>
 
-                        <padding>
-                            <Insets top="18.0" right="18.0"
-                                    bottom="18.0" left="18.0"/>
-                        </padding>
+                <VBox spacing="12.0">
+                    <Label text="Fitur yang Tersedia"
+                           style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                        <Label text="Tempat Fotocopy"
-                               style="-fx-font-weight: bold;
-                                      -fx-text-fill: #42677F;"/>
+                    <HBox spacing="12.0">
+                        <VBox spacing="8.0"
+                              prefWidth="200.0"
+                              HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #FCE8EF; -fx-background-radius: 14;">
+                            <padding>
+                                <Insets top="18.0" right="15.0" bottom="18.0" left="15.0"/>
+                            </padding>
+                            <Label text="Informasi Tempat"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
+                            <Label text="Melihat daftar tempat fotocopy beserta alamat dan kontaknya."
+                                   wrapText="true"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #765F6B;"/>
+                        </VBox>
 
-                        <Label text="Melihat daftar tempat dan informasi harga layanan."
-                               wrapText="true"
-                               style="-fx-text-fill: #71899A;"/>
+                        <VBox spacing="8.0"
+                              prefWidth="200.0"
+                              HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #E2F0FF; -fx-background-radius: 14;">
+                            <padding>
+                                <Insets top="18.0" right="15.0" bottom="18.0" left="15.0"/>
+                            </padding>
+                            <Label text="Informasi Harga"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
+                            <Label text="Mengetahui perkiraan harga layanan hitam putih, warna, dan cetak."
+                                   wrapText="true"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #637887;"/>
+                        </VBox>
 
-                    </VBox>
+                        <VBox spacing="8.0"
+                              prefWidth="200.0"
+                              HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #FCE8EF; -fx-background-radius: 14;">
+                            <padding>
+                                <Insets top="18.0" right="15.0" bottom="18.0" left="15.0"/>
+                            </padding>
+                            <Label text="Hitung Biaya"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
+                            <Label text="Menghitung perkiraan biaya berdasarkan tempat, layanan, dan jumlah lembar."
+                                   wrapText="true"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #765F6B;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
 
-                    <VBox spacing="10.0"
-                          prefWidth="200.0"
-                          style="-fx-background-color: white;
-                                 -fx-background-radius: 12;">
+                <VBox spacing="8.0"
+                      style="-fx-background-color: #E2F0FF; -fx-background-radius: 14;">
+                    <padding>
+                        <Insets top="20.0" right="22.0" bottom="20.0" left="22.0"/>
+                    </padding>
 
-                        <padding>
-                            <Insets top="18.0" right="18.0"
-                                    bottom="18.0" left="18.0"/>
-                        </padding>
+                    <Label text="Lebih Praktis dengan CetakDekat"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                        <Label text="Hitung Biaya"
-                               style="-fx-font-weight: bold;
-                                      -fx-text-fill: #42677F;"/>
-
-                        <Label text="Menghitung perkiraan biaya berdasarkan layanan dan jumlah lembar."
-                               wrapText="true"
-                               style="-fx-text-fill: #71899A;"/>
-
-                    </VBox>
-
-                    <VBox spacing="10.0"
-                          prefWidth="200.0"
-                          style="-fx-background-color: white;
-                                 -fx-background-radius: 12;">
-
-                        <padding>
-                            <Insets top="18.0" right="18.0"
-                                    bottom="18.0" left="18.0"/>
-                        </padding>
-
-                        <Label text="Riwayat"
-                               style="-fx-font-weight: bold;
-                                      -fx-text-fill: #42677F;"/>
-
-                        <Label text="Melihat dan menghapus riwayat perhitungan biaya."
-                               wrapText="true"
-                               style="-fx-text-fill: #71899A;"/>
-
-                    </VBox>
-
-                </HBox>
-
+                    <Label text="Dengan adanya informasi tempat dan perkiraan harga dalam satu aplikasi, mahasiswa dapat lebih mudah menentukan tempat fotocopy sesuai kebutuhan dan anggaran."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #526D82;"/>
+                </VBox>
             </VBox>
 
-            <!-- HALAMAN TEMPAT FOTOCOPY -->
             <ScrollPane fx:id="scrollTempat"
                         fitToWidth="true"
                         hbarPolicy="NEVER"
-                        vbarPolicy="AS_NEEDED"
-                        visible="false"
-                        managed="false"
-                        style="-fx-background-color: #F7FAFC;
-                               -fx-background: #F7FAFC;">
-
+                        style="-fx-background-color: #FFF9FB; -fx-background: #FFF9FB;">
                 <content>
                     <VBox fx:id="halamanTempat"
-                          spacing="20.0"
-                          alignment="TOP_LEFT">
-
+                          spacing="15.0"
+                          fillWidth="true">
                         <padding>
-                            <Insets top="35.0" right="40.0"
-                                    bottom="35.0" left="40.0"/>
+                            <Insets top="30.0" right="35.0" bottom="30.0" left="35.0"/>
                         </padding>
 
-                        <Label text="Tempat Fotocopy"
-                               style="-fx-font-size: 27px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #42677F;"/>
+                        <Label text="Daftar Tempat Fotocopy"
+                               style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                        <Label text="Daftar tempat fotocopy dan perbandingan harga layanan."
+                        <Label text="Informasi tempat fotocopy yang berada di sekitar Universitas Lampung."
                                wrapText="true"
-                               style="-fx-font-size: 14px;
-                                      -fx-text-fill: #71899A;"/>
-
-                        <!-- FOTOCOPY A -->
-                        <VBox spacing="12.0"
-                              maxWidth="750.0"
-                              style="-fx-background-color: white;
-                                     -fx-background-radius: 12;">
-
-                            <padding>
-                                <Insets top="20.0" right="22.0"
-                                        bottom="20.0" left="22.0"/>
-                            </padding>
-
-                            <Label text="Fotocopy A"
-                                   style="-fx-font-size: 19px;
-                                          -fx-font-weight: bold;
-                                          -fx-text-fill: #42677F;"/>
-
-                            <Label text="Lokasi: Sekitar Universitas Lampung"
-                                   style="-fx-text-fill: #526B80;"/>
-
-                            <Label text="Kontak: Belum tersedia"
-                                   style="-fx-text-fill: #526B80;"/>
-
-                            <Separator/>
-
-                            <Label text="Daftar Harga"
-                                   style="-fx-font-weight: bold;
-                                          -fx-text-fill: #42677F;"/>
-
-                            <HBox spacing="10.0">
-                                <Label text="Fotocopy Hitam Putih"/>
-                                <VBox HBox.hgrow="ALWAYS"/>
-                                <Label text="Rp200 / lembar"/>
-                            </HBox>
-
-                            <HBox spacing="10.0">
-                                <Label text="Fotocopy Warna"/>
-                                <VBox HBox.hgrow="ALWAYS"/>
-                                <Label text="Rp500 / lembar"/>
-                            </HBox>
-
-                            <HBox spacing="10.0">
-                                <Label text="Cetak Dokumen"/>
-                                <VBox HBox.hgrow="ALWAYS"/>
-                                <Label text="Rp300 / lembar"/>
-                            </HBox>
-
-                        </VBox>
-
-                        <!-- FOTOCOPY B -->
-                        <VBox spacing="12.0"
-                              maxWidth="750.0"
-                              style="-fx-background-color: white;
-                                     -fx-background-radius: 12;">
-
-                            <padding>
-                                <Insets top="20.0" right="22.0"
-                                        bottom="20.0" left="22.0"/>
-                            </padding>
-
-                            <Label text="Fotocopy B"
-                                   style="-fx-font-size: 19px;
-                                          -fx-font-weight: bold;
-                                          -fx-text-fill: #42677F;"/>
-
-                            <Label text="Lokasi: Sekitar Universitas Lampung"
-                                   style="-fx-text-fill: #526B80;"/>
-
-                            <Label text="Kontak: Belum tersedia"
-                                   style="-fx-text-fill: #526B80;"/>
-
-                            <Separator/>
-
-                            <Label text="Daftar Harga"
-                                   style="-fx-font-weight: bold;
-                                          -fx-text-fill: #42677F;"/>
-
-                            <HBox spacing="10.0">
-                                <Label text="Fotocopy Hitam Putih"/>
-                                <VBox HBox.hgrow="ALWAYS"/>
-                                <Label text="Rp250 / lembar"/>
-                            </HBox>
-
-                            <HBox spacing="10.0">
-                                <Label text="Fotocopy Warna"/>
-                                <VBox HBox.hgrow="ALWAYS"/>
-                                <Label text="Rp600 / lembar"/>
-                            </HBox>
-
-                            <HBox spacing="10.0">
-                                <Label text="Cetak Dokumen"/>
-                                <VBox HBox.hgrow="ALWAYS"/>
-                                <Label text="Rp350 / lembar"/>
-                            </HBox>
-
-                        </VBox>
-
+                               style="-fx-font-size: 14px; -fx-text-fill: #718595;"/>
                     </VBox>
                 </content>
             </ScrollPane>
 
-            <!-- HALAMAN HITUNG BIAYA -->
-            <VBox fx:id="halamanHitung"
-                  spacing="18.0"
-                  alignment="TOP_LEFT"
-                  visible="false"
-                  managed="false">
+            <ScrollPane fx:id="scrollHitung"
+                        fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        style="-fx-background-color: #FFF9FB; -fx-background: #FFF9FB;">
+                <content>
+                    <VBox fx:id="halamanHitung"
+                          spacing="18.0"
+                          fillWidth="true">
+                        <padding>
+                            <Insets top="30.0" right="35.0" bottom="30.0" left="35.0"/>
+                        </padding>
 
-                <padding>
-                    <Insets top="35.0" right="40.0"
-                            bottom="35.0" left="40.0"/>
-                </padding>
+                        <Label text="Hitung Biaya Fotocopy"
+                               style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                <Label text="Hitung Biaya"
-                       style="-fx-font-size: 27px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #42677F;"/>
+                        <Label text="Masukkan tempat, jenis layanan, dan jumlah lembar untuk mengetahui perkiraan biaya."
+                               wrapText="true"
+                               style="-fx-font-size: 14px; -fx-text-fill: #718595;"/>
 
-                <Label text="Masukkan pilihan tempat, layanan, dan jumlah lembar."
-                       style="-fx-font-size: 14px;
-                              -fx-text-fill: #71899A;"/>
+                        <VBox spacing="10.0"
+                              style="-fx-background-color: #E2F0FF; -fx-background-radius: 15;">
+                            <padding>
+                                <Insets top="22.0" right="22.0" bottom="22.0" left="22.0"/>
+                            </padding>
 
-                <VBox spacing="15.0"
-                      maxWidth="650.0"
-                      style="-fx-background-color: white;
-                             -fx-background-radius: 12;">
+                            <Label text="Pilih Tempat Fotocopy"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                    <padding>
-                        <Insets top="25.0" right="25.0"
-                                bottom="25.0" left="25.0"/>
-                    </padding>
+                            <ComboBox fx:id="pilihanTempat"
+                                      promptText="Pilih tempat fotocopy"
+                                      maxWidth="Infinity"
+                                      prefHeight="38.0"/>
 
-                    <Label text="Pilih Tempat Fotocopy"
-                           style="-fx-font-weight: bold;
-                                  -fx-text-fill: #42677F;"/>
+                            <Label text="Pilih Layanan"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                    <ComboBox fx:id="pilihanTempat"
-                              promptText="Pilih tempat fotocopy"
-                              maxWidth="Infinity"/>
+                            <ComboBox fx:id="pilihanLayanan"
+                                      promptText="Pilih jenis layanan"
+                                      maxWidth="Infinity"
+                                      prefHeight="38.0"/>
 
-                    <Label text="Pilih Layanan"
-                           style="-fx-font-weight: bold;
-                                  -fx-text-fill: #42677F;"/>
+                            <Label text="Jumlah Lembar"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                    <ComboBox fx:id="pilihanLayanan"
-                              promptText="Pilih layanan"
-                              maxWidth="Infinity"/>
+                            <TextField fx:id="jumlahLembar"
+                                       promptText="Masukkan jumlah lembar"
+                                       prefHeight="38.0"/>
 
-                    <Label text="Jumlah Lembar"
-                           style="-fx-font-weight: bold;
-                                  -fx-text-fill: #42677F;"/>
+                            <Button fx:id="tombolHitungBiaya"
+                                    text="Hitung Biaya"
+                                    onAction="#hitungBiaya"
+                                    maxWidth="Infinity"
+                                    prefHeight="42.0"
+                                    style="-fx-background-color: #477DA8; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10;"/>
+                        </VBox>
 
-                    <TextField fx:id="jumlahLembar"
-                               promptText="Masukkan jumlah lembar"/>
+                        <VBox spacing="12.0"
+                              style="-fx-background-color: #FCE8EF; -fx-background-radius: 15;">
+                            <padding>
+                                <Insets top="22.0" right="22.0" bottom="22.0" left="22.0"/>
+                            </padding>
 
-                    <Button text="Hitung Biaya"
-                            onAction="#hitungBiaya"
-                            maxWidth="Infinity"
-                            prefHeight="40.0"
-                            style="-fx-background-color: #A9D3EB;
-                                   -fx-text-fill: #31566F;
-                                   -fx-font-weight: bold;
-                                   -fx-background-radius: 8;"/>
+                            <Label text="Hasil Perhitungan"
+                                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                    <Separator/>
+                            <Label fx:id="hasilTempat"
+                                   text="Tempat fotocopy: -"
+                                   style="-fx-font-size: 14px; -fx-text-fill: #765F6B;"/>
 
-                    <Label text="Hasil Perhitungan"
-                           style="-fx-font-size: 18px;
-                                  -fx-font-weight: bold;
-                                  -fx-text-fill: #42677F;"/>
+                            <Label fx:id="hasilLayanan"
+                                   text="Layanan: -"
+                                   style="-fx-font-size: 14px; -fx-text-fill: #765F6B;"/>
 
-                    <HBox spacing="10.0">
-                        <Label text="Tempat:"/>
-                        <Label fx:id="hasilTempat" text="-"/>
-                    </HBox>
+                            <Label fx:id="hasilJumlah"
+                                   text="Jumlah lembar: -"
+                                   style="-fx-font-size: 14px; -fx-text-fill: #765F6B;"/>
 
-                    <HBox spacing="10.0">
-                        <Label text="Layanan:"/>
-                        <Label fx:id="hasilLayanan" text="-"/>
-                    </HBox>
+                            <Separator/>
 
-                    <HBox spacing="10.0">
-                        <Label text="Jumlah:"/>
-                        <Label fx:id="hasilJumlah" text="-"/>
-                    </HBox>
+                            <Label fx:id="hasilTotal"
+                                   text="Total biaya: Rp0"
+                                   style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
+                        </VBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
 
-                    <HBox spacing="10.0">
-                        <Label text="Total Biaya:"
-                               style="-fx-font-weight: bold;"/>
-                        <Label fx:id="hasilTotal"
-                               text="Rp0"
-                               style="-fx-font-size: 18px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #42677F;"/>
-                    </HBox>
-
-                </VBox>
-
-            </VBox>
-
-            <!-- HALAMAN RIWAYAT -->
             <ScrollPane fx:id="scrollRiwayat"
                         fitToWidth="true"
                         hbarPolicy="NEVER"
-                        vbarPolicy="AS_NEEDED"
-                        visible="false"
-                        managed="false"
-                        style="-fx-background-color: #F7FAFC;
-                               -fx-background: #F7FAFC;">
-
+                        style="-fx-background-color: #FFF9FB; -fx-background: #FFF9FB;">
                 <content>
                     <VBox fx:id="halamanRiwayat"
                           spacing="15.0"
-                          alignment="TOP_LEFT">
-
+                          fillWidth="true">
                         <padding>
-                            <Insets top="35.0" right="40.0"
-                                    bottom="35.0" left="40.0"/>
+                            <Insets top="30.0" right="35.0" bottom="30.0" left="35.0"/>
                         </padding>
 
                         <Label text="Riwayat Perhitungan"
-                               style="-fx-font-size: 27px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #42677F;"/>
+                               style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #477DA8;"/>
 
-                        <Label text="Daftar hasil perhitungan biaya yang telah dilakukan."
-                               style="-fx-font-size: 14px;
-                                      -fx-text-fill: #71899A;"/>
-
-                        <VBox spacing="12.0"
-                              maxWidth="750.0"
-                              style="-fx-background-color: white;
-                                     -fx-background-radius: 12;">
-
-                            <padding>
-                                <Insets top="20.0" right="22.0"
-                                        bottom="20.0" left="22.0"/>
-                            </padding>
-
-                            <Label fx:id="pesanRiwayat"
-                                   text="Belum ada riwayat perhitungan."
-                                   wrapText="true"
-                                   style="-fx-text-fill: #71899A;"/>
-
-                            <Button text="Hapus Semua Riwayat"
-                                    onAction="#hapusRiwayat"
-                                    maxWidth="Infinity"
-                                    prefHeight="38.0"
-                                    style="-fx-background-color: #F5C6CB;
-                                           -fx-text-fill: #8A414A;
-                                           -fx-font-weight: bold;
-                                           -fx-background-radius: 8;"/>
-
-                        </VBox>
-
+                        <Label fx:id="pesanRiwayat"
+                               text="Belum ada riwayat perhitungan."
+                               style="-fx-font-size: 14px; -fx-text-fill: #718595;"/>
                     </VBox>
                 </content>
             </ScrollPane>

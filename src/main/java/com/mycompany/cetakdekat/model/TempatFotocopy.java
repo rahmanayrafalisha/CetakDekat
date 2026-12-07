@@ -1,4 +1,6 @@
-package com.mycompany.cetakdekat;
+package com.mycompany.cetakdekat.model;
+
+import com.mycompany.cetakdekat.model.TempatUsaha;
 
 public class TempatFotocopy extends TempatUsaha {
 

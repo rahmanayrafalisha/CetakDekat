@@ -1,4 +1,4 @@
-package com.mycompany.cetakdekat;
+package com.mycompany.cetakdekat.model;
 
 public class TempatUsaha {
 
